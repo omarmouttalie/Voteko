@@ -456,13 +456,23 @@ function initMobileNavigation() {
     }
 
     toggle.addEventListener('click', () => {
-        menu.classList.toggle('open');
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
     menu.querySelectorAll('a').forEach((link) => {
         link.addEventListener('click', () => {
             menu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
         });
+    });
+
+    // Close menu when clicking outside the nav
+    document.addEventListener('click', (event) => {
+        if (menu.classList.contains('open') && !menu.contains(event.target) && !toggle.contains(event.target)) {
+            menu.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+        }
     });
 }
 

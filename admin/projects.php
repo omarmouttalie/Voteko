@@ -61,7 +61,6 @@ include __DIR__ . '/../includes/header.php';
                     <span class="badge"><?= svg_icon('dashboard') ?> Admin Panel</span>
                     <h1>Submissions Directory</h1>
                 </div>
-                <a class="btn btn-primary" href="add_team.php"><?= svg_icon('plus') ?> Add Team</a>
             </div>
 
             <section class="stats-grid">

@@ -56,7 +56,7 @@ include __DIR__ . '/includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form method="POST" action="login.php" class="form-grid">
+        <form method="POST" action="login.php" class="form-grid" style="margin-bottom: 25px;">
             <div class="form-group full">
                 <label for="email">Email Address</label>
                 <input id="email" name="email" type="email" value="<?= e($email) ?>" placeholder="admin@voteko.local" required>
@@ -70,7 +70,7 @@ include __DIR__ . '/includes/header.php';
             </div>
         </form>
 
-        <div class="demo-credentials">
+        <div class="demo-credentials" style="display: none;">
             <strong>Demo accounts</strong><br>
             admin@voteko.local, committee@voteko.local, recruiter@voteko.local<br>
             Password: password123

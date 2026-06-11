@@ -32,6 +32,10 @@
     box-sizing: border-box;
 }
 
+*::selection{
+    background-color: #00c7bd67;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -1755,6 +1759,7 @@ tr:hover .project-thumb img,
         top: 66px;
         left: 20px;
         right: 20px;
+        z-index: 100;
         display: none;
         flex-direction: column;
         align-items: stretch;
@@ -1780,7 +1785,8 @@ tr:hover .project-thumb img,
         margin-left: auto;
     }
 
-    .header-actions .btn {
+    /* Keep the login/dashboard button visible on mobile — only hide it below 400px */
+    .header-actions .language-switcher {
         display: none;
     }
 
@@ -1902,6 +1908,12 @@ tr:hover .project-thumb img,
         display: none;
     }
 
+    /* Shrink header button slightly to fit on small screens */
+    .header-actions .btn {
+        padding: 10px 13px;
+        font-size: 0.85rem;
+    }
+
     .workspace-language-switcher {
         display: flex;
     }
@@ -1961,5 +1973,32 @@ tr:hover .project-thumb img,
 
     .leaderboard-score {
         justify-content: space-between;
+    }
+}
+
+@media (max-width: 400px) {
+    .site-nav {
+        gap: 8px;
+    }
+
+    .site-nav > .brand .brand-logo {
+        width: 88px;
+        height: 22px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .theme-toggle,
+    .nav-toggle {
+        width: 34px;
+        height: 34px;
+    }
+
+    .header-actions .btn {
+        min-height: 34px;
+        padding: 8px 10px;
+        font-size: 0.8rem;
     }
 }
