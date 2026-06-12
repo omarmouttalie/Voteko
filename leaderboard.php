@@ -47,20 +47,6 @@ $teams = $statement->fetchAll();
          * before the browser ever receives the page.
          */
         if (is_logged_in()):
-            /*
-             * CONCEPT: Role-based routing.
-             *
-             * role_home() maps the user's role string to the correct URL:
-             *   'admin'     → admin/projects.php
-             *   'committee' → committee/dashboard.php
-             *   'recruiter' → recruiter/dashboard.php
-             *
-             * We never hardcode a single URL here — different roles must land
-             * on different pages, so we let the helper decide.
-             *
-             * current_user() reads $_SESSION['user'] and returns the array
-             * we stored there at login (id, name, email, role).
-             */
             $dashboardUrl = $basePath . role_home(current_user()['role']);
         ?>
             <a class="btn btn-dark compact" href="<?= e($dashboardUrl) ?>">

@@ -1,16 +1,22 @@
 -- Voteko database schema
 -- Import this file in phpMyAdmin or run it with MySQL before opening the app.
 
+
+-- creating database
 CREATE DATABASE IF NOT EXISTS voteko
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
+-- initialzing database
 USE voteko;
 
 DROP TABLE IF EXISTS recruiter_scores;
 DROP TABLE IF EXISTS committee_scores;
 DROP TABLE IF EXISTS teams;
 DROP TABLE IF EXISTS users;
+
+
+-- create table users
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -21,6 +27,8 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+-- create table teams
+
 CREATE TABLE teams (
     id INT AUTO_INCREMENT PRIMARY KEY,
     team_name VARCHAR(120) NOT NULL,
@@ -30,6 +38,8 @@ CREATE TABLE teams (
     demo_link VARCHAR(255),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- create table committee_scores
 
 CREATE TABLE committee_scores (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -48,6 +58,8 @@ CREATE TABLE committee_scores (
     CONSTRAINT fk_committee_team FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE,
     CONSTRAINT fk_committee_user FOREIGN KEY (evaluator_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- create table recruiter_scores
 
 CREATE TABLE recruiter_scores (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -73,6 +85,7 @@ INSERT INTO users (name, email, password, role) VALUES
 ('Committee Judge', 'committee@voteko.local', '$2y$10$AP5fDyTxaBIdDxMbQRoJpucEc9C8mi3p4fkHQvxvMhvHPb1SREhf2', 'committee'),
 ('Recruiter Judge', 'recruiter@voteko.local', '$2y$10$AP5fDyTxaBIdDxMbQRoJpucEc9C8mi3p4fkHQvxvMhvHPb1SREhf2', 'recruiter');
 
+-- inserting sample data
 INSERT INTO teams (team_name, project_name, description, image, demo_link) VALUES
 ('CyberPunks 2026', 'Lumina Analytics', 'Real-time analytics dashboard that helps hackathon organizers monitor energy usage and operational signals.', '', 'https://example.com/lumina'),
 ('HealthTech Innovators', 'NeuralScribe', 'AI-assisted medical note summarizer designed to reduce manual documentation time for clinicians.', '', 'https://example.com/neural-scribe'),
