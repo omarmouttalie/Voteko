@@ -31,8 +31,43 @@ $teams = $statement->fetchAll();
         <div>
             <span class="badge"><?= svg_icon('trophy') ?> Live Ranking</span>
             <h2>Leaderboard</h2>
+            <p>Teams are automatically sorted by their combined committee and recruiter evaluation scores.</p>
         </div>
-        <p>Teams are automatically sorted by their combined committee and recruiter evaluation scores.</p>
+
+        <?php
+        /*
+         * CONCEPT: Conditional rendering based on session state.
+         *
+         * is_logged_in() checks $_SESSION['user'] — a PHP superglobal that
+         * persists data across page requests for the same browser session.
+         * If the user is logged in we show a "Go to Dashboard" button.
+         * If they are a guest (not logged in) we show nothing — no button.
+         *
+         * This is server-side rendering: PHP decides what HTML to output
+         * before the browser ever receives the page.
+         */
+        if (is_logged_in()):
+            /*
+             * CONCEPT: Role-based routing.
+             *
+             * role_home() maps the user's role string to the correct URL:
+             *   'admin'     → admin/projects.php
+             *   'committee' → committee/dashboard.php
+             *   'recruiter' → recruiter/dashboard.php
+             *
+             * We never hardcode a single URL here — different roles must land
+             * on different pages, so we let the helper decide.
+             *
+             * current_user() reads $_SESSION['user'] and returns the array
+             * we stored there at login (id, name, email, role).
+             */
+            $dashboardUrl = $basePath . role_home(current_user()['role']);
+        ?>
+            <a class="btn btn-dark compact" href="<?= e($dashboardUrl) ?>">
+                <?= svg_icon('dashboard') ?>
+                Go to Dashboard
+            </a>
+        <?php endif; ?>
     </div>
 
     <?php if (!$teams): ?>

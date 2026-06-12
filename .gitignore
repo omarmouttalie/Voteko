@@ -1,0 +1,9 @@
+# Uploaded files — keep the directory but ignore its contents
+uploads/*
+!uploads/.gitkeep
+
+# Local environment / editor files
+.env
+*.log
+.DS_Store
+Thumbs.db
