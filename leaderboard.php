@@ -1,8 +1,13 @@
 <?php
+
+// setting 
 $pageTitle = 'Leaderboard | Voteko';
 $basePath = '';
 $activePage = 'leaderboard';
 include __DIR__ . '/includes/header.php';
+
+
+// creating query and preparing it
 
 $statement = $pdo->query("
     SELECT
@@ -23,6 +28,8 @@ $statement = $pdo->query("
     ) AS recruiter ON recruiter.team_id = teams.id
     ORDER BY final_score DESC, teams.created_at ASC
 ");
+// fetching the data returned from the database
+
 $teams = $statement->fetchAll();
 ?>
 
@@ -31,21 +38,9 @@ $teams = $statement->fetchAll();
         <div>
             <span class="badge"><?= svg_icon('trophy') ?> Live Ranking</span>
             <h2>Leaderboard</h2>
-            <p>Teams are automatically sorted by their combined committee and recruiter evaluation scores.</p>
         </div>
 
         <?php
-        /*
-         * CONCEPT: Conditional rendering based on session state.
-         *
-         * is_logged_in() checks $_SESSION['user'] — a PHP superglobal that
-         * persists data across page requests for the same browser session.
-         * If the user is logged in we show a "Go to Dashboard" button.
-         * If they are a guest (not logged in) we show nothing — no button.
-         *
-         * This is server-side rendering: PHP decides what HTML to output
-         * before the browser ever receives the page.
-         */
         if (is_logged_in()):
             $dashboardUrl = $basePath . role_home(current_user()['role']);
         ?>
